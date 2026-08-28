@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CARELINK - Sahabat Kesehatanmu</title>
+
+    <style>
+
+        /* =========================
+           GOOGLE FONT
+        ========================= */
+
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap');
+
+
+        /* =========================
+           WARNA UTAMA
+        ========================= */
+
+        :root {
+            --primary: #5b5ce2;
+            --primary-dark: #4142b5;
+
+            --pharmacy: #ff6b81;
+            --pharmacy-light: #ffe4e9;
+
+            --mind: #a66cff;
+            --mind-light: #f0e5ff;
+
+            --body: #38a9f5;
+            --body-light: #e1f4ff;
+
+            --green: #4ecb71;
+            --green-light: #dcf8e5;
+
+            --yellow: #ffbd59;
+            --dark: #263238;
+
+            --bg: #f5f7ff;
+            --white: #ffffff;
+            --text-light: #70758c;
+
+            --shadow: 0 10px 30px rgba(80, 86, 180, 0.12);
+        }
+
+
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background:
+                radial-gradient(circle at top left, #e9e5ff, transparent 30%),
+                radial-gradient(circle at bottom right, #dff3ff, transparent 30%),
+                var(--bg);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            background:
+                linear-gradient(
+                    135deg,
+                    #5b5ce2,
+                    #7b6df3,
+                    #a66cff
+                );
+
+            color: white;
+            padding: 35px 20px 85px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before,
+        header::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+
+        header::before {
+            width: 250px;
+            height: 250px;
+            top: -100px;
+            left: -70px;
+        }
+
+        header::after {
+            width: 350px;
+            height: 350px;
+            right: -150px;
+            bottom: -200px;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            max-width: 1100px;
+            margin: auto;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .logo span {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 12px;
+        }
+
+        .tagline {
+            text-align: center;
+            margin-top: 45px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tagline h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.7rem);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .tagline p {
+            max-width: 600px;
+            margin: auto;
+            font-size: 1.05rem;
+            opacity: 0.9;
+        }
+
+
+        /* =========================
+           MENU NAVIGATION
+        ========================= */
+
+        nav {
+            max-width: 1000px;
+            margin: -35px auto 25px;
+
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(15px);
+
+            padding: 12px;
+            border-radius: 22px;
+
+            box-shadow: var(--shadow);
+
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+
+        nav button {
+            border: none;
+            padding: 12px 10px;
+
+            border-radius: 15px;
+            cursor: pointer;
+
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 0.9rem;
+
+            background: transparent;
+            color: var(--dark);
+
+            transition: 0.3s;
+        }
+
+        nav button:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-home:hover {
+            background: #ececff;
+            color: var(--primary);
+        }
+
+        .btn-aptek:hover {
+            background: var(--pharmacy-light);
+            color: var(--pharmacy);
+        }
+
+        .btn-psiko:hover {
+            background: var(--mind-light);
+            color: var(--mind);
+        }
+
+        .btn-perawat:hover {
+            background: var(--body-light);
+            color: var(--body);
+        }
+
+        .btn-score:hover {
+            background: var(--green-light);
+            color: var(--green);
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 10px 20px 60px;
+        }
+
+        .section {
+            display: none;
+
+            animation: muncul 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes muncul {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =========================
+           HERO HOME
+        ========================= */
+
+        .home-box {
+            background: white;
+            border-radius: 28px;
+            padding: 35px;
+
+            box-shadow: var(--shadow);
+        }
+
+        .home-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .home-title h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .home-title p {
+            color: var(--text-light);
+            margin-top: 8px;
+        }
+
+        .profession-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .profession-card {
+            padding: 25px;
+            border-radius: 22px;
+
+            cursor: pointer;
+
+            transition: 0.35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profession-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .profession-card .icon {
+            width: 65px;
+            height: 65px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 2rem;
+            background: white;
+
+            border-radius: 18px;
+
+            margin-bottom: 18px;
+
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .profession-card h3 {
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 8px;
+        }
+
+        .profession-card p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .aptek-card {
+            background: linear-gradient(135deg, #ffe3e8, #fff6f8);
+            color: #9c3650;
+        }
+
+        .psiko-card {
+            background: linear-gradient(135deg, #eee3ff, #faf6ff);
+            color: #7545a8;
+        }
+
+        .perawat-card {
+            background: linear-gradient(135deg, #ddf3ff, #f4fbff);
+            color: #2878ad;
+        }
+
+
+        /* =========================
+           SECTION HEADER
+        ========================= */
+
+        .section-header {
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+
+        /* =========================
+           CARD
+        ========================= */
+
+        .card {
+            background: var(--white);
+
+            border-radius: 22px;
+
+            padding: 24px;
+
+            margin-bottom: 18px;
+
+            box-shadow: var(--shadow);
+
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card h3 {
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 15px;
+        }
+
+
+        /* =========================
+           INPUT
+        ========================= */
+
+        input,
+        select,
+        textarea {
+
+            width: 100%;
+
+            border: 2px solid #edf0f6;
+
+            background: #fafbff;
+
+            border-radius: 14px;
+
+            padding: 13px 15px;
+
+            font-family: 'Nunito', sans-serif;
+
+            font-size: 0.95rem;
+
+            margin-top: 8px;
+
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+
+            outline: none;
+
+            border-color: var(--primary);
+
+            background: white;
+
+            box-shadow: 0 0 0 4px rgba(91,92,226,0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        label {
+            display: block;
+            font-weight: 800;
+            margin-top: 12px;
+        }
+
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .submit-btn {
+
+            border: none;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    #7b6df3
+                );
+
+            color: white;
+
+            padding: 13px 22px;
+
+            border-radius: 14px;
+
+            margin-top: 12px;
+
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            box-shadow: 0 8px 18px rgba(91,92,226,0.25);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(91,92,226,0.35);
+        }
+
+
+        /* =========================
+           APOTEKER
+        ========================= */
+
+        .obat-item {
+
+            border-radius: 18px;
+
+            padding: 18px;
+
+            margin-top: 15px;
+
+            background: linear-gradient(
+                135deg,
+                #fff5f6,
+                white
+            );
+
+            border-left: 5px solid var(--pharmacy);
+
+            box-shadow: 0 5px 15px rgba(255,107,129,0.1);
+        }
+
+        .badge {
+
+            display: inline-block;
+
+            background: var(--pharmacy-light);
+
+            color: var(--pharmacy);
+
+            padding: 6px 10px;
+
+            border-radius: 10px;
+
+            font-size: 0.85rem;
+
+            font-weight: 800;
+
+            margin: 8px 0;
+        }
+
+        .alert-warning {
+
+            background: linear-gradient(
+                135deg,
+                #fff4d7,
+                #fffaf0
+            );
+
+            border-left: 5px solid var(--yellow);
+
+            color: #805c19;
+
+            padding: 18px;
+
+            border-radius: 16px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           MOOD
+        ========================= */
+
+        .mood-options {
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 10px;
+        }
+
+        .mood-btn {
+
+            border: 2px solid transparent;
+
+            background: #f7f7fb;
+
+            border-radius: 16px;
+
+            padding: 15px 8px;
+
+            cursor: pointer;
+
+            font-size: 1.6rem;
+
+            transition: 0.3s;
+        }
+
+        .mood-btn span {
+
+            display: block;
+
+            font-size: 0.75rem;
+
+            font-family: 'Nunito', sans-serif;
+
+            margin-top: 5px;
+
+            font-weight: 700;
+
+            color: var(--text-light);
+        }
+
+        .mood-btn:hover,
+        .mood-btn.selected {
+
+            background: var(--mind-light);
+
+            border-color: var(--mind);
+
+            transform: translateY(-4px);
+        }
+
+        .curhat-box {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f6eeff,
+                    #ffffff
+                );
+        }
+
+        .save-message {
+
+            display: none;
+
+            margin-top: 12px;
+
+            background: var(--green-light);
+
+            color: #278344;
+
+            padding: 12px;
+
+            border-radius: 12px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================
+           PERAWAT
+        ========================= */
+
+        .health-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 15px;
+        }
+
+        .health-input {
+
+            background: white;
+
+            padding: 18px;
+
+            border-radius: 18px;
+
+            box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+        }
+
+        .health-input .health-icon {
+
+            font-size: 1.8rem;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================
+           DAILY SCORE
+        ========================= */
+
+        .score-hero {
+
+            text-align: center;
+
+            padding: 35px;
+
+            border-radius: 25px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #42c96d,
+                    #63d98a
+                );
+
+            margin-bottom: 20px;
+        }
+
+        .score-hero h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+        }
+
+        .score-circle {
+
+            width: 160px;
+            height: 160px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            color: var(--green);
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            flex-direction: column;
+
+            margin: 25px auto 0;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .score-circle span {
+
+            font-size: 3rem;
+
+            font-family: 'Poppins', sans-serif;
+
+            font-weight: 800;
+        }
+
+        .score-circle small {
+
+            color: var(--text-light);
+
+            font-weight: 700;
+        }
+
+        .progress-bar {
+
+            width: 100%;
+
+            height: 14px;
+
+            background: #edf1ef;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            margin: 20px 0;
+        }
+
+        .progress {
+
+            height: 100%;
+
+            width: 0%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #4ecb71,
+                    #8be8a5
+                );
+
+            border-radius: 20px;
+
+            transition: width 1s ease;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            text-align: center;
+
+            color: var(--text-light);
+
+            padding: 25px 15px;
+
+            font-size: 0.9rem;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            nav {
+                grid-template-columns: repeat(2, 1fr);
+                margin: -30px 15px 25px;
+            }
+
+            .profession-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mood-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            header {
+                padding-bottom: 70px;
+            }
+
+            .tagline h1 {
+                font-size: 2rem;
+            }
+
+            .health-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 10px 15px 40px;
+            }
+
+            .home-box,
+            .card {
+                padding: 20px;
+            }
+
+            nav {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+    <div class="navbar">
+
+        <div class="logo">
+            <span>🌐 CARELINK</span>
+        </div>
+
+        <div>
+            💙 Sahabat Sehatmu
+        </div>
+
+    </div>
+
+
+    <div class="tagline">
+
+        <h1>
+            Satu Tempat untuk
+            <br>
+            Pikiran, Tubuh, dan Kesehatanmu
+        </h1>
+
+        <p>
+            CARELINK menghubungkan edukasi dari Apoteker,
+            Psikolog, dan Perawat dalam satu website sederhana
+            yang mudah digunakan.
+        </p>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+
+    <button class="btn-home"
+        onclick="showSection('home')">
+        🏠 Beranda
+    </button>
+
+    <button class="btn-aptek"
+        onclick="showSection('apothecary')">
+        💊 Apoteker
+    </button>
+
+    <button class="btn-psiko"
+        onclick="showSection('psychology')">
+        🧠 Curhat
+    </button>
+
+    <button class="btn-perawat"
+        onclick="showSection('nursing')">
+        🩺 Perawat
+    </button>
+
+    <button class="btn-score"
+        onclick="showSection('summary')">
+        📊 Health Score
+    </button>
+
+</nav>
+
+
+
+<div class="container">
+
+
+    <!-- =========================
+         BERANDA
+    ========================= -->
+
+    <section
+        id="home"
+        class="section active"
+    >
+
+        <div class="home-box">
+
+            <div class="home-title">
+
+                <h2>
+                    ✨ Kenali CARELINK
+                </h2>
+
+                <p>
+                    Pilih layanan yang kamu butuhkan hari ini
+                </p>
+
+            </div>
+
+
+            <div class="profession-grid">
+
+
+                <div
+                    class="profession-card aptek-card"
+                    onclick="showSection('apothecary')"
+                >
+
+                    <div class="icon">
+                        💊
+                    </div>
+
+                    <h3>
+                        Medicine Care
+                    </h3>
+
+                    <p>
+                        Cari informasi umum mengenai
+                        keluhan ringan dan pengingat
+                        penggunaan obat.
+                    </p>
+
+                </div>
+
+
+
+                <div
+                    class="profession-card psiko-card"
+                    onclick="showSection('psychology')"
+                >
+
+                    <div class="icon">
+                        🧠
+                    </div>
+
+                    <h3>
+                        Mind Care
+                    </h3>
+
+                    <p>
+                        Kenali suasana hatimu dan
+                        gunakan ruang ini untuk
+                        menuliskan apa yang kamu rasakan.
+                    </p>
+
+                </div>
+
+
+
+                <div
+                    class="profession-card perawat-card"
+                    onclick="showSection('nursing')"
+                >
+
+                    <div class="icon">
+                        🩺
+                    </div>
+
+                    <h3>
+                        Body Care
+                    </h3>
+
+                    <p>
+                        Catat kondisi fisik sederhana
+                        seperti tidur, air minum,
+                        suhu, dan denyut nadi.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         APOTEKER
+    ========================= -->
+
+    <section
+        id="apothecary"
+        class="section"
+    >
+
+        <div class="section-header">
+
+            <h2>
+                💊 Medicine Care
+            </h2>
+
+            <p>
+                Edukasi sederhana untuk membantu
+                mengenali keluhan ringan.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                🔍 Cari Informasi Keluhan
+            </h3>
+
+            <p style="color:#70758c;">
+                Contoh: demam, batuk, pilek,
+                mata lelah, atau kram.
+            </p>
+
+            <input
+                type="text"
+                id="inputGejala"
+                onkeyup="deteksiObat()"
+                placeholder="Ketik keluhanmu di sini..."
+            >
+
+            <div id="hasilPencarian"></div>
+
+        </div>
+
+
+
+        <div class="card">
+
+            <h3>
+                ⏰ Pengingat Obat
+            </h3>
+
+            <input
+                type="text"
+                id="medName"
+                placeholder="Contoh: Vitamin atau nama obat"
+            >
+
+            <input
+                type="time"
+                id="medTime"
+            >
+
+            <button
+                class="submit-btn"
+                onclick="addMedReminder()"
+            >
+                + Tambah Pengingat
+            </button>
+
+            <ul
+                id="medList"
+                style="
+                    margin-top:20px;
+                    line-height:2;
+                    font-weight:700;
+                "
+            >
+            </ul>
+
+        </div>
+
+
+
+        <div class="alert-warning">
+
+            ⚠️ <strong>Catatan Penting:</strong>
+            Informasi di CARELINK hanya bersifat
+            edukasi umum dan bukan pengganti
+            pemeriksaan tenaga kesehatan.
+            Gunakan obat sesuai aturan kemasan
+            atau anjuran tenaga kesehatan.
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         PSIKOLOG / CURHAT
+    ========================= -->
+
+    <section
+        id="psychology"
+        class="section"
+    >
+
+        <div class="section-header">
+
+            <h2>
+                🧠 Mind Care
+            </h2>
+
+            <p>
+                Tidak harus selalu kuat.
+                Ceritakan apa yang kamu rasakan.
+            </p>
+
+        </div>
+
+
+
+        <div class="card">
+
+            <h3>
+                😊 Bagaimana Perasaanmu Hari Ini?
+            </h3>
+
+
+            <div class="mood-options">
+
+
+                <button
+                    class="mood-btn"
+                    onclick="setMood(100, this)"
+                >
+                    😄
+                    <span>
+                        Senang
+                    </span>
+                </button>
+
+
+                <button
+                    class="mood-btn"
+                    onclick="setMood(75, this)"
+                >
+                    🙂
+                    <span>
+                        Tenang
+                    </span>
+                </button>
+
+
+                <button
+                    class="mood-btn"
+                    onclick="setMood(50, this)"
+                >
+                    😟
+                    <span>
+                        Cemas
+                    </span>
+                </button>
+
+
+                <button
+                    class="mood-btn"
+                    onclick="setMood(25, this)"
+                >
+                    😔
+                    <span>
+                        Sedih
+                    </span>
+                </button>
+
+
+            </div>
+
+        </div>
+
+
+
+        <div class="card curhat-box">
+
+            <h3>
+                💬 Ruang Curhat
+            </h3>
+
+            <p style="color:#70758c;">
+                Kamu boleh menuliskan apa pun
+                yang sedang kamu rasakan hari ini.
+            </p>
+
+
+            <textarea
+                id="journalInput"
+                placeholder="Hari ini aku merasa..."
+            ></textarea>
+
+
+            <button
+                class="submit-btn"
+                onclick="saveJournal()"
+            >
+                💜 Simpan Ceritaku
+            </button>
+
+
+            <div
+                id="saveMessage"
+                class="save-message"
+            >
+                ✨ Ceritamu sudah tersimpan di halaman ini.
+                Terima kasih sudah berani menuliskan
+                apa yang kamu rasakan.
+            </div>
+
+
+        </div>
+
+
+
+        <div class="card">
+
+            <h3>
+                🌱 Hal Kecil untuk Membantu Menenangkan Diri
+            </h3>
+
+            <ul
+                style="
+                    padding-left:20px;
+                    line-height:2;
+                    color:#555;
+                "
+            >
+
+                <li>
+                    Beristirahat sejenak dari aktivitas.
+                </li>
+
+                <li>
+                    Lakukan pernapasan perlahan dan nyaman.
+                </li>
+
+                <li>
+                    Dengarkan musik yang menenangkan.
+                </li>
+
+                <li>
+                    Ceritakan masalah kepada orang dewasa
+                    atau orang terpercaya.
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="alert-warning">
+
+            💜 <strong>Ingat:</strong>
+            Ruang ini dibuat untuk refleksi diri,
+            bukan untuk memberikan diagnosis.
+            Jika kamu merasa sangat kewalahan atau
+            membutuhkan bantuan, segera bicarakan
+            dengan orang dewasa terpercaya atau
+            tenaga profesional.
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         PERAWAT
+    ========================= -->
+
+    <section
+        id="nursing"
+        class="section"
+    >
+
+        <div class="section-header">
+
+            <h2>
+                🩺 Body Care
+            </h2>
+
+            <p>
+                Catat kondisi tubuhmu hari ini
+                dengan sederhana.
+            </p>
+
+        </div>
+
+
+        <div class="health-grid">
+
+
+            <div class="health-input">
+
+                <div class="health-icon">
+                    🌡️
+                </div>
+
+                <label>
+                    Suhu Tubuh
+                </label>
+
+                <input
+                    type="number"
+                    id="tempInput"
+                    step="0.1"
+                    placeholder="Contoh: 36.5"
+                >
+
+            </div>
+
+
+
+            <div class="health-input">
+
+                <div class="health-icon">
+                    ❤️
+                </div>
+
+                <label>
+                    Denyut Nadi
+                </label>
+
+                <input
+                    type="number"
+                    id="pulseInput"
+                    placeholder="Contoh: 80"
+                >
+
+            </div>
+
+
+
+            <div class="health-input">
+
+                <div class="health-icon">
+                    💧
+                </div>
+
+                <label>
+                    Air Minum
+                </label>
+
+                <input
+                    type="number"
+                    id="waterInput"
+                    placeholder="Jumlah gelas"
+                >
+
+            </div>
+
+
+
+            <div class="health-input">
+
+                <div class="health-icon">
+                    😴
+                </div>
+
+                <label>
+                    Durasi Tidur
+                </label>
+
+                <input
+                    type="number"
+                    id="sleepInput"
+                    placeholder="Jumlah jam"
+                >
+
+            </div>
+
+
+        </div>
+
+
+
+        <div
+            class="alert-warning"
+            style="margin-top:20px;"
+        >
+
+            🩺 Catatan fisik di halaman ini digunakan
+            sebagai pencatatan sederhana dan tidak
+            menggantikan pemeriksaan kesehatan.
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         DAILY HEALTH SCORE
+    ========================= -->
+
+    <section
+        id="summary"
+        class="section"
+    >
+
+
+        <div class="score-hero">
+
+            <h2>
+                📊 Daily Health Score
+            </h2>
+
+            <p>
+                Lihat ringkasan sederhana dari
+                kebiasaan harianmu.
+            </p>
+
+
+            <div class="score-circle">
+
+                <span id="scoreText">
+                    0
+                </span>
+
+                <small>
+                    dari 100
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="card">
+
+            <h3>
+                🌟 Hitung Ringkasanmu
+            </h3>
+
+            <p style="color:#70758c;">
+
+                Skor ini hanya digunakan sebagai
+                refleksi kebiasaan sehari-hari,
+                bukan penilaian atau diagnosis medis.
+
+            </p>
+
+
+            <button
+                class="submit-btn"
+                style="
+                    width:100%;
+                    background:
+                    linear-gradient(
+                        135deg,
+                        #4ecb71,
+                        #63d98a
+                    );
+                "
+                onclick="calculateScore()"
+            >
+
+                ✨ Hitung Health Score
+
+            </button>
+
+
+            <div
+                id="scoreResult"
+                style="display:none;"
+            >
+
+                <div class="progress-bar">
+
+                    <div
+                        id="progressBar"
+                        class="progress"
+                    ></div>
+
+                </div>
+
+
+                <div
+                    id="feedbackText"
+                    class="card"
+                    style="
+                        background:#f7fff9;
+                        margin-top:15px;
+                        box-shadow:none;
+                        border:1px solid #dff3e5;
+                    "
+                >
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+</div>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    🌐 <strong>CARELINK</strong>
+    <br>
+
+    Satu Website • Tiga Profesi • Peduli Kesehatan Bersama
+
+</footer>
+
+
+
+<script>
+
+
+/* =========================
+   DATA EDUKASI KELUHAN RINGAN
+========================= */
+
+const dataObat = [
+
+    {
+        kategori: "Demam & Nyeri Ringan",
+        gejala: [
+            "demam",
+            "pusing",
+            "sakit kepala",
+            "nyeri"
+        ],
+        rekomendasi:
+            "Gunakan informasi obat secara bijak dan tanyakan Apoteker bila ragu.",
+        deskripsi:
+            "Keluhan seperti demam atau nyeri ringan dapat memiliki berbagai penyebab.",
+        solusiLain:
+            "Istirahat cukup, minum air, dan perhatikan perubahan kondisi tubuh."
+    },
+
+    {
+        kategori: "Pernapasan Ringan",
+        gejala: [
+            "batuk",
+            "flu",
+            "pilek",
+            "hidung tersumbat"
+        ],
+        rekomendasi:
+            "Tanyakan pilihan penanganan yang sesuai kepada Apoteker.",
+        deskripsi:
+            "Batuk dan pilek ringan sering memerlukan perawatan sesuai penyebab dan kondisi masing-masing.",
+        solusiLain:
+            "Istirahat cukup dan minum sesuai kebutuhan."
+    },
+
+    {
+        kategori: "Pencernaan",
+        gejala: [
+            "maag",
+            "kembung",
+            "mual",
+            "diare"
+        ],
+        rekomendasi:
+            "Jangan asal memilih obat; sesuaikan dengan keluhan dan kondisi.",
+        deskripsi:
+            "Keluhan pencernaan dapat dipengaruhi oleh pola makan dan penyebab lainnya.",
+        solusiLain:
+            "Perhatikan asupan cairan dan makanan yang dikonsumsi."
+    },
+
+    {
+        kategori: "Mata",
+        gejala: [
+            "mata lelah",
+            "mata kering",
+            "mata perih"
+        ],
+        rekomendasi:
+            "Kurangi paparan layar dan konsultasikan ke tenaga kesehatan bila keluhan menetap.",
+        deskripsi:
+            "Mata dapat terasa lelah setelah aktivitas visual yang terlalu lama.",
+        solusiLain:
+            "Beristirahat dari layar secara berkala."
+    },
+
+    {
+        kategori: "Otot & Sendi",
+        gejala: [
+            "kram",
+            "pegal",
+            "otot tegang"
+        ],
+        rekomendasi:
+            "Perhatikan aktivitas dan kondisi tubuh sebelum menggunakan produk pereda keluhan.",
+        deskripsi:
+            "Keluhan otot ringan dapat terjadi setelah aktivitas atau posisi tertentu.",
+        solusiLain:
+            "Lakukan peregangan ringan dan beristirahat."
+    }
+
+];
+
+
+
+/* =========================
+   NAVIGASI
+========================= */
+
+function showSection(sectionId) {
+
+    const sections =
+        document.querySelectorAll('.section');
+
+    sections.forEach(function(sec) {
+        sec.classList.remove('active');
+    });
+
+    document
+        .getElementById(sectionId)
+        .classList
+        .add('active');
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+}
+
+
+
+/* =========================
+   CARI KELUHAN
+========================= */
+
+function deteksiObat() {
+
+    const keyword =
+        document
+        .getElementById("inputGejala")
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const containerHasil =
+        document.getElementById(
+            "hasilPencarian"
+        );
+
+
+    containerHasil.innerHTML = "";
+
+
+    if (keyword === "") {
+        return;
+    }
+
+
+    const hasilFilter =
+        dataObat.filter(function(item) {
+
+            return item.gejala.some(
+                function(gejala) {
+
+                    return gejala.includes(keyword)
+                    || keyword.includes(gejala);
+
+                }
+            );
+
+        });
+
+
+    if (hasilFilter.length > 0) {
+
+        hasilFilter.forEach(function(item) {
+
+            containerHasil.innerHTML += `
+
+                <div class="obat-item">
+
+                    <h3>
+                        ${item.kategori}
+                    </h3>
+
+                    <div class="badge">
+                        💊 ${item.rekomendasi}
+                    </div>
+
+                    <p>
+                        <strong>
+                            Informasi:
+                        </strong>
+                        ${item.deskripsi}
+                    </p>
+
+                    <p
+                        style="
+                            margin-top:10px;
+                            color:#70758c;
+                        "
+                    >
+
+                        <strong>
+                            Saran umum:
+                        </strong>
+
+                        ${item.solusiLain}
+
+                    </p>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+    else {
+
+        containerHasil.innerHTML = `
+
+            <div
+                style="
+                    margin-top:15px;
+                    padding:15px;
+                    background:#f5f5f7;
+                    border-radius:15px;
+                    color:#666;
+                "
+            >
+
+                🔎 Keluhan
+                <strong>"${keyword}"</strong>
+                belum ditemukan dalam daftar edukasi.
+
+                <br><br>
+
+                Kamu bisa berkonsultasi dengan
+                Apoteker atau tenaga kesehatan
+                untuk informasi yang lebih sesuai.
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+
+/* =========================
+   PENGINGAT OBAT
+========================= */
+
+function addMedReminder() {
+
+    const name =
+        document
+        .getElementById('medName')
+        .value
+        .trim();
+
+
+    const time =
+        document
+        .getElementById('medTime')
+        .value;
+
+
+    if (name === "" || time === "") {
+
+        alert(
+            "Isi nama pengingat dan waktunya terlebih dahulu."
+        );
+
+        return;
+    }
+
+
+    const li =
+        document.createElement('li');
+
+
+    li.textContent =
+        `⏰ ${name} — ${time}`;
+
+
+    document
+        .getElementById('medList')
+        .appendChild(li);
+
+
+    document
+        .getElementById('medName')
+        .value = "";
+
+
+    document
+        .getElementById('medTime')
+        .value = "";
+
+}
+
+
+
+/* =========================
+   MOOD
+========================= */
+
+let selectedMood = 75;
+
+
+function setMood(value, button) {
+
+    selectedMood = value;
+
+
+    document
+        .querySelectorAll('.mood-btn')
+        .forEach(function(btn) {
+
+            btn.classList.remove('selected');
+
+        });
+
+
+    button.classList.add('selected');
+
+}
+
+
+
+/* =========================
+   SIMPAN CURHAT
+========================= */
+
+function saveJournal() {
+
+    const journal =
+        document
+        .getElementById('journalInput')
+        .value
+        .trim();
+
+
+    if (journal === "") {
+
+        alert(
+            "Kamu belum menuliskan ceritamu."
+        );
+
+        return;
+    }
+
+
+    document
+        .getElementById('saveMessage')
+        .style
+        .display = "block";
+
+}
+
+
+
+/* =========================
+   HEALTH SCORE
+========================= */
+
+function calculateScore() {
+
+    let score = 0;
+
+
+    /* Mood */
+
+    score +=
+        selectedMood * 0.25;
+
+
+
+    /* Air */
+
+    const water =
+        parseFloat(
+            document
+            .getElementById('waterInput')
+            .value
+        ) || 0;
+
+
+    score +=
+        Math.min(
+            25,
+            (water / 8) * 25
+        );
+
+
+
+    /* Tidur */
+
+    const sleep =
+        parseFloat(
+            document
+            .getElementById('sleepInput')
+            .value
+        ) || 0;
+
+
+    score +=
+        Math.min(
+            25,
+            (sleep / 8) * 25
+        );
+
+
+
+    /* Suhu */
+
+    const temp =
+        parseFloat(
+            document
+            .getElementById('tempInput')
+            .value
+        );
+
+
+    if (
+        !isNaN(temp)
+        &&
+        temp >= 36
+        &&
+        temp <= 37.5
+    ) {
+
+        score += 25;
+
+    }
+
+    else {
+
+        score += 10;
+
+    }
+
+
+
+    const finalScore =
+        Math.round(score);
+
+
+
+    document
+        .getElementById('scoreResult')
+        .style
+        .display = "block";
+
+
+    document
+        .getElementById('scoreText')
+        .textContent = finalScore;
+
+
+    document
+        .getElementById('progressBar')
+        .style
+        .width = finalScore + "%";
+
+
+
+    let feedback = "";
+
+
+    if (finalScore >= 80) {
+
+        feedback = `
+            <strong>
+                🌟 Kebiasaanmu terlihat cukup baik!
+            </strong>
+
+            <br><br>
+
+            Tetap pertahankan kebiasaan
+            beristirahat, minum, dan
+            menjaga kesehatan emosional.
+        `;
+
+    }
+
+    else if (finalScore >= 50) {
+
+        feedback = `
+            <strong>
+                🌱 Ada beberapa hal yang bisa diperhatikan.
+            </strong>
+
+            <br><br>
+
+            Coba evaluasi kembali waktu tidur,
+            kebutuhan minum, dan bagaimana
+            perasaanmu hari ini.
+        `;
+
+    }
+
+    else {
+
+        feedback = `
+            <strong>
+                💙 Yuk, beri perhatian lebih pada dirimu.
+            </strong>
+
+            <br><br>
+
+            Skor ini bukan diagnosis.
+            Gunakan hasilnya sebagai pengingat
+            untuk memperhatikan kebiasaan dan
+            kondisi diri.
+        `;
+
+    }
+
+
+    document
+        .getElementById('feedbackText')
+        .innerHTML = feedback;
+
+}
+
+
+</script>
+
+
+</body>
+</html>
